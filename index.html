@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CastTrail | Find your next binge through the cast</title>
+  <meta name="description" content="CastTrail helps binge-watchers who have finished a series find their next show by following the cast. Data from TVmaze.">
+
+  <!-- Bootstrap 5.3.3 (grid, form controls, buttons, alerts) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- My own styles load after Bootstrap so they can override it -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">CastTrail</p>
+      <h1>Finished a series? Follow the cast to your next binge.</h1>
+      <p class="lead">Search a show you just finished, see how long it takes to watch, then jump to everything else its actors have been in.</p>
+    </div>
+  </header>
+
+  <main id="main" class="container py-4">
+
+    <!-- 1. SEARCH -->
+    <section aria-labelledby="searchHeading" class="panel">
+      <h2 id="searchHeading" class="panel-title">Search for a show</h2>
+      <form id="searchForm" class="search-form" novalidate>
+        <div class="search-field">
+          <label for="searchInput" class="form-label">Show title</label>
+          <input id="searchInput" name="q" type="search" class="form-control form-control-lg"
+                 placeholder="For example: P-Valley" autocomplete="off" aria-describedby="searchHelp searchError">
+          <div id="searchError" class="field-error" role="alert"></div>
+        </div>
+        <button type="submit" class="btn btn-accent btn-lg">Search</button>
+      </form>
+      <p id="searchHelp" class="help-text">
+        Try one of these:
+        <button type="button" class="chip" data-example="P-Valley">P-Valley</button>
+        <button type="button" class="chip" data-example="Percy Jackson">Percy Jackson</button>
+        <button type="button" class="chip" data-example="Criminal Minds">Criminal Minds</button>
+      </p>
+    </section>
+
+    <!-- Welcome / empty state with Unsplash photo -->
+    <section id="welcome" class="panel welcome" aria-labelledby="welcomeHeading">
+      <div class="welcome-photo" role="img" aria-label="A person relaxing on a couch with snacks, ready to watch television"></div>
+      <div class="welcome-text">
+        <h2 id="welcomeHeading" class="panel-title">How CastTrail works</h2>
+        <ol class="steps">
+          <li>Search for a show you love.</li>
+          <li>Pick the right match from the results.</li>
+          <li>See its seasons, total watch time and cast.</li>
+          <li>Choose an actor to see their other shows, then open one and keep going.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. SEARCH RESULTS -->
+    <section id="resultsSection" class="panel" aria-labelledby="resultsHeading" hidden>
+      <h2 id="resultsHeading" class="panel-title" tabindex="-1">Search results</h2>
+      <div id="resultsStatus" aria-live="polite"></div>
+      <ul id="resultsList" class="result-list"></ul>
+    </section>
+
+    <!-- 3. SELECTED SHOW -->
+    <section id="showSection" aria-labelledby="showTitle" hidden>
+      <div class="panel show-header">
+        <div id="showPoster" class="show-poster"></div>
+        <div class="show-info">
+          <h2 id="showTitle" class="show-title" tabindex="-1"></h2>
+          <p id="showMeta" class="meta"></p>
+          <p id="showSummary" class="summary"></p>
+          <p><a id="showLink" class="link-accent" href="#" target="_blank" rel="noopener noreferrer">View this show on TVmaze</a></p>
+        </div>
+      </div>
+
+      <!-- Binge planner + Canvas graphic -->
+      <section class="panel" aria-labelledby="plannerHeading">
+        <h3 id="plannerHeading" class="panel-title">Binge planner</h3>
+        <div id="episodesStatus" aria-live="polite"></div>
+
+        <div id="plannerBody" hidden>
+          <div class="planner-controls">
+            <div>
+              <label for="seasonSelect" class="form-label">Season focus</label>
+              <select id="seasonSelect" class="form-select"></select>
+            </div>
+            <div>
+              <label for="hoursInput" class="form-label">Hours I can watch per day</label>
+              <input id="hoursInput" type="number" class="form-control" min="0.5" max="16" step="0.5" value="2" aria-describedby="hoursError">
+              <div id="hoursError" class="field-error" role="alert"></div>
+            </div>
+          </div>
+
+          <p id="bingeSummary" class="binge-summary" aria-live="polite"></p>
+
+          <figure class="chart-figure">
+            <figcaption id="chartCaption" class="chart-caption">Episodes per season</figcaption>
+            <canvas id="seasonChart" role="img" aria-labelledby="chartCaption" aria-describedby="seasonText"></canvas>
+            <div class="chart-text">
+              <h4 class="small-heading">Text version of the chart</h4>
+              <ul id="seasonText" class="season-text"></ul>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Cast -->
+      <section class="panel" aria-labelledby="castHeading">
+        <h3 id="castHeading" class="panel-title">Cast</h3>
+        <div id="castStatus" aria-live="polite"></div>
+        <ul id="castList" class="cast-grid"></ul>
+        <div class="text-center mt-3"><button type="button" id="castMore" class="btn btn-outline-secondary" hidden>Show more cast</button></div>
+      </section>
+
+      <!-- Other shows for one actor -->
+      <section id="creditsSection" class="panel" aria-labelledby="creditsHeading" hidden>
+        <h3 id="creditsHeading" class="panel-title" tabindex="-1">Other shows</h3>
+        <div id="creditsStatus" aria-live="polite"></div>
+        <p id="creditsInsight" class="insight"></p>
+        <ul id="creditsList" class="result-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Show, cast and episode data provided by <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze</a>.
+         Photo by <a href="https://unsplash.com/photos/woman-relaxing-on-the-couch-with-snacks-RtwWEjoP-1A" target="_blank" rel="noopener noreferrer">Stephanie Berbec</a> on
+         <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
+      <p class="test-tools">
+        <input type="checkbox" id="simulateFail" class="form-check-input">
+        <label for="simulateFail">Testing tool: simulate a failed request</label>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
