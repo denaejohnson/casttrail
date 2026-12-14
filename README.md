@@ -22,5 +22,5 @@ then follow its cast to other shows they have appeared in.
 - Photos: Stephanie Berbec and Curated Lifestyle on [Unsplash](https://unsplash.com)
 
 ## Links (fill in)
-- Live site: 
+- Live site: https://denaejohnson.github.io/casttrail/
 - Video: 
