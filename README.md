@@ -23,4 +23,4 @@ then follow its cast to other shows they have appeared in.
 
 ## Links (fill in)
 - Live site: https://denaejohnson.github.io/casttrail/
-- Video: 
+- Video: https://youtu.be/ico-3f0ZtQw
